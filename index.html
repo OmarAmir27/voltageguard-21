@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000"><meta name="description" content="Explore overvoltage and undervoltage protection with recorded traces, manual tests and a relay quiz in Arabic and English."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23111%27/%3E%3Cpath d=%27M4 26h10l6-16 9 28 6-12h9%27 stroke=%27%23ffbd4a%27 fill=%27none%27 stroke-width=%273%27/%3E%3C/svg%3E"><title>VoltageGuard 21 | حماية الحمل من تغيّر الجهد</title>
+<style>
+:root{color-scheme:dark;--base:#000;--bg:#111;--high:#2a2a2a;--line:#2e2e2e;--ink:#fff;--muted:#b4b4b4;--dim:#999;--volt:#f2b33d;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;background:#000;color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input{font:inherit;cursor:pointer;color:inherit;accent-color:#fff}button{font-size:15px;font-weight:600;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:36px;padding:0 15px;border-radius:99px;background:var(--high);transition:background .14s,color .14s}button:hover{background:#404040}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}button:disabled{cursor:default;opacity:.38}button:active:not(:disabled){transform:scale(.98)}button.white,button[aria-pressed=true]:not(.tab){color:black;background:white}button.white:hover,button[aria-pressed=true]:not(.tab):hover{background:#ddd}button svg{width:18px;height:18px;flex:none}button.icon{padding:0;width:36px;flex:none}button.quiet{background:transparent;color:var(--muted);padding:0 8px}button.quiet:hover{background:#222;color:#fff}button bdi,.num,bdi{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}i{font-style:normal}[hidden]{display:none!important}
+.frame{width:min(1180px,93%);margin-inline:auto}header{direction:ltr;display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:15px;border-bottom:1px solid #222}.brand{font-size:22px;font-weight:650;letter-spacing:-.9px;white-space:nowrap;display:flex;align-items:center;gap:7px}.brand small{color:var(--muted);letter-spacing:-.6px;font-weight:400}.brand svg{width:37px;height:32px}.tools,nav,.row,.segment,.actions,.quick,.split,.group{display:flex;align-items:center;gap:10px}.tools{min-width:150px;justify-content:flex-end}nav{gap:26px}.tab{font-weight:550;border-radius:0;background:none;padding:0;color:var(--muted);font-size:16px}.tab:hover{color:#fff;background:transparent}.tab[aria-pressed=true]{color:white;font-weight:750}.split{justify-content:space-between}.kicker{color:var(--muted);font-size:14px;font-weight:500}.top{min-height:86px;padding-block:12px;gap:12px;flex-wrap:wrap}.top h1{font-size:clamp(22px,2.3vw,32px);line-height:1.34;font-weight:650}.top>div{display:flex;gap:14px;align-items:center}.segment{background:#191919;border-radius:100px;padding:4px;gap:3px;direction:ltr}.segment button{font-size:14px;background:none;min-height:32px;padding:0 16px;color:#ccc}.segment button:hover{background:#333}.frame>main{padding-bottom:20px}
+.work{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(330px,1fr);gap:14px;direction:ltr}.panel{background:var(--bg);border-radius:20px;padding:23px 26px}.scope{min-width:0;display:flex;flex-direction:column;justify-content:space-between}.scopeHead{color:#bbb;font-size:14px;letter-spacing:.2px;display:flex;gap:15px;align-items:center;justify-content:space-between}.state{font-weight:650;color:var(--muted);display:flex;align-items:center;gap:9px;font-size:16px}.state i{width:10px;height:10px;background:currentColor;border-radius:50%}.on .state,.on .live,.hot{color:var(--volt)}.scopeHead bdi,.reading{color:#b9b9b9;font:14px Consolas,monospace}
+.drawing{width:100%;display:block;direction:ltr;max-height:176px;min-height:123px;overflow:visible;margin:6px auto}.circuit{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:3.25;stroke:#626262}.wire,.on .output{stroke:var(--volt)}.pad{fill:var(--bg)}.blade{transform-origin:265px 79px;transform:rotate(-26deg);transition:transform .22s}.on .blade{transform:rotate(0deg)}.rays{opacity:0}.on .rays{opacity:1}.particle{fill:none;stroke:var(--volt);stroke-width:6;stroke-linecap:round;stroke-dasharray:1 38;animation:travel 1.5s linear infinite;opacity:0}.on .particle{opacity:.98}@keyframes travel{to{stroke-dashoffset:-78}}.measurement{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;text-align:center;direction:ltr;margin:0 -3% 3px}.measurement span{display:block;color:#b4b4b4;font-size:15px;font-weight:500;margin-bottom:3px}.measurement bdi{font-weight:600;font-size:clamp(28px,2.6vw,42px);line-height:1.18;letter-spacing:-1.1px}.measurement small{font-size:.57em;font-weight:500;letter-spacing:0}.measurement .mid bdi{font-size:clamp(21px,2vw,31px);color:#ddd;padding-top:5px}
+.reason{display:flex;flex-direction:column;justify-content:space-between;gap:10px}.reason h2,.explain h2{font-size:23px;line-height:1.35;font-weight:650;margin-top:8px}.reason p,.explain p,.help p{font-size:16px;color:#c5c5c5;line-height:1.63;margin-top:6px}.bars{display:grid;gap:12px}.count{font-size:14px;color:#ccc}.count bdi{color:#fff;font-weight:600}.ticks{display:grid;gap:4px;height:7px;margin-top:8px;direction:ltr}.ticks i{background:#393939;border-radius:2px}.ticks i.done{background:var(--volt)}.count:last-child .ticks i.done{background:#eee}
+.track{margin-top:14px;padding-top:17px;padding-bottom:12px}.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.time{font:600 20px/1.1 Consolas,monospace;display:flex;align-items:baseline;gap:7px;direction:ltr}.time small{color:#aaa;font-size:14px;font-weight:400}.actions{direction:ltr;gap:8px}.actions .white{min-width:95px}.legend{display:flex;gap:20px;align-items:center;color:#ccc;font-size:14px}.legend span{display:flex;align-items:center;gap:8px}.legend i{height:3px;width:17px;border-radius:5px;background:#ddd}.legend .sample{background:var(--volt)}
+.timeline{position:relative;direction:ltr;touch-action:none;padding:0;margin-top:6px;cursor:crosshair;user-select:none}.timeline svg{display:block;width:100%;height:155px;overflow:visible}.timeline input{position:absolute;top:0;height:100%;opacity:0;margin:0;cursor:ew-resize;direction:ltr;appearance:none;background:none}.timeline input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}.timeline input::-moz-range-thumb{width:1px;border:0}.timeline:focus-within{outline:1px dashed #777;outline-offset:1px}.quick{padding:14px 0 0;justify-content:space-between;gap:8px;flex-wrap:wrap}.quick button{background:#171717;font-size:14px;font-weight:500;border-radius:10px;color:#ccc;min-height:42px;flex:1;padding:0 10px}.quick button:hover{background:#2d2d2d;color:white}.quick bdi{font-family:Consolas,monospace}.small{font-size:14px;color:#b4b4b4}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;direction:ltr}.compare .panel{display:flex;flex-direction:column;gap:10px}.compare .drawing{max-height:136px;min-height:100px}.compare .scopeHead bdi{font-weight:700;font-size:22px;color:white}.compare .measurement bdi{font-size:31px}.compare .measurement .mid bdi{font-size:24px}.explain{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.explain h2{font-size:20px;margin-top:0}.explain p{margin:5px 0 10px}.compare .row{margin-top:auto}.compare .row button{font-size:14px}.summary{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:20px 25px;margin-top:14px}.summary p{max-width:800px;line-height:1.6;color:#ddd;margin:4px 0 0}.summary h2{font-size:20px}
+.lab{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px;direction:ltr}.lab h2{font-size:19px}.lab .panel{padding-top:20px}.target{font-size:24px;font-weight:600;letter-spacing:-.5px}.dial{direction:ltr;display:flex;gap:14px;align-items:center;margin:10px 0 8px}.dial input{flex:1;margin:0;min-width:70px;appearance:none;height:8px;border-radius:4px;background:linear-gradient(to right,#aaa 27%,#545454 27% 32%,#eee 32% 68%,#545454 68% 73%,#aaa 73%)}.dial input::-webkit-slider-thumb{appearance:none;background:#fff;width:18px;height:18px;border:3px solid #111;box-shadow:0 0 0 1px #ddd;border-radius:100%}.presets{display:flex;gap:6px;direction:ltr;justify-content:space-between;flex-wrap:wrap}.presets button{min-height:32px;flex:1;padding-inline:10px;font-size:14px}.group{margin-top:15px;flex-wrap:wrap}.group button{flex:1}.lab .small{line-height:1.6}.lab p{margin:9px 0 2px}.lab table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px;text-align:start}.lab td,.lab th{padding:7px 4px;text-align:start;border-bottom:1px solid #282828;white-space:nowrap}.lab th{color:#aaa;font-size:14px;font-weight:500}.lab tr:first-child td{font-weight:600}.lab .empty{color:var(--muted);white-space:normal;padding-block:18px;line-height:1.6}
+details{margin-top:15px;padding:0 4px 8px}summary{width:fit-content;cursor:pointer;font-size:15px;color:#bdbdbd;font-weight:500}summary:hover{color:white}.help{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:19px 0}.help h3{font-size:17px}.help p{font-size:15px}.help footer{grid-column:1/-1;line-height:1.5;color:#aaa;font-size:14px;padding:10px 0;border-top:1px solid #222}
+:lang(en) .tab{font-size:15px}:lang(en) h1{letter-spacing:-.65px}:lang(en) h2{letter-spacing:-.3px}:lang(en) .reason p,:lang(en) .explain p{line-height:1.5}
+@media(min-width:1500px) and (min-height:950px){.frame{width:min(1340px,92%)}.timeline svg{height:208px}.drawing{max-height:216px}.top{min-height:110px}.reason p{font-size:18px}}
+@media(min-width:920px) and (max-height:800px){header{min-height:58px}.top{min-height:65px;padding-block:8px}.top h1{font-size:26px}.panel{padding:16px 21px}.drawing{max-height:144px;min-height:96px;margin:1px auto}.reason{gap:9px}.reason p{line-height:1.45;font-size:15px}.reason h2{font-size:21px;margin-top:4px}.bars{gap:9px}.track{padding-block:12px 8px}.timeline svg{height:132px}.measurement bdi{font-size:31px}.quick{padding-top:10px}.quick button{min-height:37px}.lab .panel{padding-block:12px}.lab table{margin-top:5px}.lab td,.lab th{padding:6px 3px}}
+@media(max-width:1000px){.tools{min-width:0}nav{gap:17px}.quick button{font-size:13px}.work{grid-template-columns:1.45fr 1fr}.panel{padding:18px}.reason p{font-size:15px}.lab{grid-template-columns:1.1fr 1fr}}
+@media(max-width:820px){.frame{width:94%}header{min-height:0;flex-wrap:wrap;gap:8px 10px;padding:12px 0 4px}.brand{font-size:20px}nav{order:4;flex-basis:100%;justify-content:space-around;gap:7px}.tab,:lang(en) .tab{font-size:14px}.top{min-height:60px}.top h1{font-size:23px}.top>div{gap:8px}.segment button{padding:0 12px}.work,.lab{grid-template-columns:1fr}.work,.lab,.compare,.quick{gap:10px}.reason{display:grid;gap:18px;grid-template-columns:1.35fr 1fr;align-items:center}.reason h2{font-size:19px}.drawing{max-height:135px;min-height:80px;margin:0 auto}.scopeHead,.state{font-size:14px}.compare .measurement bdi{font-size:24px}.compare .measurement .mid bdi{font-size:18px}.summary{flex-wrap:wrap}.measurement{margin:0}.legend{gap:12px}.timeline svg{height:144px}.quick button{flex-basis:28%}.help{grid-template-columns:1fr;gap:14px}.track{padding:14px;margin-top:10px}.lab{margin-top:10px}}
+@media(max-width:600px){.frame{width:calc(100% - 24px)}header{padding-top:9px}.tools{gap:4px}.tools button{font-size:14px}.brand{font-size:18px}.brand svg{width:30px}.panel{padding:15px;border-radius:16px}.top{gap:8px}.top>div{flex:1;justify-content:space-between}.top h1{width:100%;font-size:21px}.segment button{min-height:27px;padding-inline:12px}.measurement bdi{font-size:25px}.measurement .mid bdi{font-size:19px}.measurement span{font-size:13px}.reason{display:flex;align-items:stretch;gap:12px}.reason p{margin-top:4px;line-height:1.5}.bars{grid-template-columns:1fr 1fr;gap:15px}.ticks{gap:2px;height:6px}.count{font-size:13px}.controls{gap:9px}.time{font-size:18px}.actions{gap:5px}.actions .white{min-width:0;padding-inline:12px}.legend{order:3;width:100%;justify-content:space-between;font-size:13px}.compare{grid-template-columns:1fr}.quick button{flex-basis:40%}.compare .drawing{min-height:60px;max-height:95px}.compare .panel{gap:3px}.summary{padding:15px}.summary h2{font-size:18px}.compare .scopeHead bdi{font-size:19px}.group button{padding-inline:6px}.lab table{font-size:14px}.lab h2{font-size:17px}.presets button{padding-inline:7px}.lab .group{gap:7px}.lab th{font-size:13px}.scopeHead bdi,.reading{font-size:13px}.top .kicker{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.particle{display:none}}
+
+:root{--volt:#ffbd4a}body{min-height:100dvh}.frame{width:min(1220px,93%)}nav{gap:clamp(17px,2.5vw,34px)}
+header{min-height:69px}.tools{gap:7px}.tools .icon{background:#191919}.tools .icon:hover{background:#333}button{line-height:1.28}
+.tab{position:relative;min-height:42px}.tab[aria-pressed=true]::after{content:"";position:absolute;bottom:-3px;inset-inline:0;height:2px;background:#fafafa}
+.top{min-height:78px}.top h1{font-size:clamp(23px,2.2vw,31px)}.segment{padding:4px}.panel{padding:20px 24px}.scope{padding:20px 24px 21px;min-width:0}
+.scope .drawing{max-height:167px;min-height:100px;border-radius:10px;margin:6px auto}.blade{transform-origin:266px 76px;transform:rotate(-28deg)}.drawing .particle{stroke:#ffdc96;stroke-width:5.6;stroke-dasharray:1 32;animation-duration:2.6s}
+@keyframes travel{to{stroke-dashoffset:-66}}
+.state{font-size:17px}.state i{width:9px;height:9px}.scopeHead bdi{font-size:14px}
+.measurement{margin:0}.measurement bdi{font-weight:575}.measurement .mid bdi{font:500 clamp(22px,2vw,28px) Consolas,monospace;line-height:1.12;padding-top:6px}
+.work{grid-template-columns:1.54fr 1fr;align-items:stretch}.reason{min-width:0;gap:10px}.explanation{min-height:95px}.reason h2{margin-top:0;font-size:22px}.reason p{font-size:16px;line-height:1.52;margin-top:4px}
+.scale{position:relative;margin:13px 6px 0;height:29px}.segments{width:100%;height:5px;display:grid;grid-template-columns:27fr 5fr 36fr 5fr 27fr;gap:1px;overflow:hidden;border-radius:3px}
+.segments i{background:#646464}.segments i:nth-child(2n){background:repeating-linear-gradient(120deg,#888 0 1.6px,#272727 1.6px 4px)}
+.segments i:nth-child(3){background:#ddd}#needle{position:absolute;width:3px;border-radius:1px;height:13px;top:-5px;background:var(--volt);outline:2px solid #111;transform:translateX(-50%)}#needle:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-3px;border-top:4px solid var(--volt);border-inline:4px solid transparent}
+.marks span{position:absolute;top:10px;font:12px Consolas,monospace;color:#b0b0b0}.marks span:first-child{left:-5px}.marks span:last-child{right:-5px}.marks span:nth-child(2){right:73%}.marks span:nth-child(3){left:32%}.marks span:nth-child(4){right:32%}.marks span:nth-child(5){left:73%}.reading{color:#f5f5f5;font-weight:600}.ticks{height:6px;gap:3px}.count{font-size:15px}.count bdi{font-size:14px}.bars{gap:9px}
+.track{padding:15px 22px 10px}.controls{gap:8px}.time{font-size:19px}.actions .icon{background:#222}.chartActions{display:flex;gap:9px;align-items:center;font-size:14px;justify-content:space-between}.chartActions button,.actions #speed{font-size:14px;background:#262626;min-height:36px;padding:0 13px}.chartActions button:hover,.actions #speed:hover{background:#414141}.actions #speed{min-width:62px;font-weight:600}.chartActions #opens{color:#c2c2c2;font-size:14px;min-width:78px;text-align:center}
+.timeline svg{height:190px}.timeline{margin-top:8px;touch-action:pan-y}.timeline input{touch-action:pan-y}.timeline:focus-within{outline:none}.timeline:has(:focus-visible){outline:1px solid #888}
+.quick button{gap:10px;flex-grow:1;flex-basis:0;height:44px}.quick button:before{display:none}.quick bdi{font-size:14px;opacity:.85}.quick button[aria-pressed=true]{background:#e8e8e8}.quick span{white-space:nowrap}
+.help{padding:18px 4px 0}summary{min-height:38px;line-height:1.6}
+.lab .dial{min-height:32px}.lab .presets button{min-height:35px}.lab .presets{flex-wrap:nowrap}.lab .split{flex-wrap:wrap}
+.lab .group{margin-top:17px}.lab .group button{min-height:42px}.lab .small{min-height:26px}.lab .panel{min-width:0}.lab .journal{display:flex;align-items:center;gap:14px}.lab .journal button{font-size:13px;padding:0 12px;min-height:32px}
+.practice{display:grid;grid-template-columns:1.08fr 1fr;gap:4.5%;padding:35px;align-items:start}.trialPlot{margin:20px 0 26px;width:100%;font-size:13px}.trial h2{font-size:23px}.trial p{font-size:21px;line-height:1.55;margin-top:12px}.trial bdi,.trial .kicker{font-size:16px;color:#ccc}.trial .split bdi{font-family:Consolas,monospace}
+.answer{background:#202020;display:flex;justify-content:flex-start;gap:15px;margin-top:12px;font-size:17px;white-space:normal;text-align:start;min-height:58px;height:auto;padding:12px 18px;width:100%;border-radius:12px;font-weight:500}
+.answer bdi{white-space:normal;flex:1}.answer span{font:16px Consolas,monospace;color:#aaa}.answer:disabled{opacity:1}.answer:disabled:hover{background:#202020}.answer.yes,.answer.yes:hover{color:var(--volt);background:#292319}.answer.no,.answer.no:hover{color:#ccc;text-decoration:line-through}
+.progress{display:flex;align-items:center;gap:4px}.progress i{width:20px;height:5px;border-radius:5px;background:#3a3a3a}.progress .now{background:var(--volt)}.progress .past{background:#ccc}
+.ask h3{margin-top:20px;font-size:18px}.ask p{line-height:1.65;margin:6px 0 20px;color:#ccc}.ask .split{flex-wrap:wrap}
+.result{max-width:750px;margin:18px auto;padding:28px}.result h2{font-size:22px;line-height:1.4;margin-bottom:14px}.result h2 bdi{color:var(--volt)}
+.grade{min-width:22px;display:inline-block}.review{gap:8px;padding:15px 0;border-top:1px solid #303030}.result #restart{margin-top:20px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#f3f3f3;color:#111;border-radius:28px;max-width:90%;width:max-content;font-size:15px;font-weight:600;padding:13px 20px;z-index:99}
+@media(min-width:1500px) and (min-height:960px){.frame{width:min(1340px,92%)}.top{min-height:100px}.scope .drawing{max-height:190px}.timeline svg{height:216px}.reason p{font-size:18px}.track{padding-block:20px 14px}}
+@media(min-width:921px) and (max-height:815px){header{min-height:57px}.top{min-height:64px;padding-block:8px}.top h1{font-size:26px}.tab[aria-pressed=true]::after{bottom:0}.scope,.reason{padding:16px 22px}.scope .drawing{max-height:142px;min-height:90px}.reason p{font-size:15px}.reason h2{font-size:20px}.reason{gap:7px}.explanation{min-height:78px}.count{font-size:14px}.ticks{margin-top:6px}.track{padding-block:12px 8px}.timeline svg{height:156px}.quick{padding-top:11px}.quick button{height:39px}details{margin-top:9px}}
+@media(min-width:821px) and (max-width:1050px){.frame{width:95%}.tab,:lang(en) .tab{font-size:14px}nav{gap:14px}.brand{font-size:19px}.brand svg{width:28px}.tools{gap:4px}.tools .icon{width:33px;min-height:33px}.scope,.reason{padding:16px}.work{grid-template-columns:1.27fr 1fr}.explanation{min-height:95px}.chartActions{gap:6px}.actions{gap:5px}.chartActions button,.actions #speed{font-size:13px;padding:0 9px}.time{font-size:17px}.time small{font-size:12px}.quick button,.quick bdi{font-size:13px}.quick button{gap:4px}.quick button{flex-direction:column;line-height:1;min-height:49px;justify-content:center}.chartActions #opens{min-width:65px}.actions .white{min-width:82px}.track{padding-inline:14px}.practice{padding:22px}}
+@media(max-width:820px){.frame{width:94%}.work{grid-template-columns:1fr}.scope{padding:17px 20px}.scope .drawing{max-height:135px;min-height:70px}.reason{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.reason .meter{grid-column:2;grid-row:1}.reason .explanation{grid-column:1;grid-row:1/3}.reason .bars{grid-column:2;grid-row:2}.reason h2{font-size:20px}.reason p{font-size:15px}.explanation{min-height:0}.tab[aria-pressed=true]::after{bottom:-4px}
+ .top{min-height:65px}.top h1{font-size:23px}.panel{padding:17px 18px}.quick button{flex:1 1 30%;gap:8px;height:39px}.controls{justify-content:space-between;gap:10px}.chartActions{width:100%;justify-content:flex-start}.chartActions #opens{margin-inline-start:auto}.track{padding-block:13px 6px}.timeline svg{height:170px}.practice{padding:22px;gap:18px}.trial p{font-size:18px}.trial h2{font-size:19px}.answer{min-height:48px}.ask .split button{padding-inline:12px;font-size:14px}.compare .measurement .mid bdi{font-size:19px}.scopeHead bdi{font-size:13px}.compare .panel{padding:14px;gap:6px}.compare .state{font-size:14px}.compare .scopeHead bdi{font-size:17px}.compare .drawing{max-height:101px}nav{gap:8px}.group button{font-size:15px}}
+@media(max-width:650px){
+ .frame{width:calc(100% - 24px)}header{gap:2px;padding-block:8px 3px}.brand{font-size:18px;gap:5px}.tools{gap:5px}.tools button.icon{min-height:34px;width:34px}.tools button{font-size:13px}.tab,:lang(en) .tab{font-size:13.5px;min-height:41px}nav{justify-content:space-between;gap:4px;padding-inline:2px}.tab[aria-pressed=true]::after{bottom:-3px}
+ .top{min-height:57px;padding:12px 2px;gap:9px}.top h1{font-size:21px;width:100%;letter-spacing:0}.top>div{flex-basis:100%;justify-content:space-between}.top .kicker{font-size:14px}.top .segment button{padding-inline:16px;min-height:30px}.scope,.reason,.track,.lab .panel{padding:14px}.scope .drawing{min-height:65px;max-height:106px}.state{font-size:15px}.scopeHead bdi{font-size:12px}.measurement bdi{font-size:25px}.measurement .mid bdi{font-size:18px}.measurement span{font-size:14px}
+ .reason{grid-template-columns:1fr;gap:8px}.reason .meter,.reason .explanation,.reason .bars{grid-column:1;grid-row:auto}.reason .bars{grid-template-columns:1fr 1.2fr;gap:14px}.ticks{height:6px;gap:2px;margin-top:5px}.scale{margin-top:10px;height:25px}.reason h2{font-size:17.5px}.reason p{font-size:14px;line-height:1.5}.count,.count bdi{font-size:13px}.count .split{gap:4px}.time{gap:4px;font-size:17px}.time small{font-size:12px}.actions .white{padding-inline:10px}.actions .icon{width:32px;min-height:34px}.actions #speed{font-size:13px;min-width:50px;padding:0 7px}.actions{gap:4px}.controls{gap:8px}
+ .timeline svg{height:162px}.chartActions{gap:6px}.chartActions button{padding:0 10px;min-height:33px;font-size:13px}.chartActions #opens{font-size:13px;min-width:auto}.track{padding:11px 11px 4px}.quick button{flex-basis:46%;gap:6px;font-size:13px;padding-inline:6px}.quick bdi{font-size:13px}.quick{gap:7px;padding-top:9px}.top>div:has(#undo){justify-content:flex-start}.compare .measurement bdi{font-size:24px}.compare .scope .drawing{max-height:92px}.lab .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lab .presets button{min-height:36px}.lab .small{font-size:14px}.lab .group{margin-top:12px}.lab .panel .group button{font-size:14px}.lab .dial{margin:4px 0}.help{gap:14px}
+ .practice{display:block;padding:17px}.trialPlot{margin:7px 0;font-size:16px}.trial .kicker,.trial .split bdi{font-size:14px}.trial h2{font-size:19px}.trial p{font-size:17px;margin:6px 0 15px}.answer{min-height:45px;font-size:16px;margin-top:8px;gap:12px;padding:10px 14px}.result{padding:16px}.result h2{font-size:19px}.grade{min-width:12px}.review{font-size:14px}.review button{font-size:13px}
+}
+@media(max-width:392px){.frame{width:calc(100% - 18px)}.top h1{font-size:19px}.tab,:lang(en) .tab{font-size:12.4px}.brand{font-size:17px}.brand svg{width:24px}.scopeHead bdi{font-size:11px}.actions .icon{width:31px}.actions #speed{min-width:48px}.actions .white{font-size:13px;gap:5px}.time{font-size:16px}.time small{display:none}.chartActions button{font-size:12px;gap:5px;padding-inline:8px}.lab .journal{gap:5px}.lab .journal .reading{font-size:12px}}
+@media(max-width:350px){.brand{font-size:16px}.tools{gap:3px}.tools .icon{padding:0}.brand svg{display:none}.tab,:lang(en) .tab{font-size:11.7px}.actions .white{font-size:12px;gap:2px;padding-inline:7px}.panel{padding-inline:11px}.actions{gap:3px}.chartActions #opens{font-size:12px}.chartActions button{font-size:11.5px}.time{font-size:15px}.quick button,.quick bdi{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.drawing .particle{display:none}}
+
+
+</style></head>
+<body><div class="frame"><header>
+<div class="brand"><svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true"><path d="M1 16h8l5-12 9 22 5-10h9"/></svg>VoltageGuard <small>21</small></div>
+<nav id="nav"></nav>
+<div class="tools"><button id="lng" class="quiet"></button><button class="icon" id="share"></button><button id="full" class="icon"></button></div></header>
+<main id="view"></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const DATA=[[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[190,190,1,190,190,1],[190,190,1,190,190,1],[230,230,1,190,190,1],[230,230,1,230,0,0],[230,230,1,230,0,0],[230,230,1,230,0,0],[230,230,1,230,0,0],[230,230,1,230,0,0],[230,230,1,230,0,0],[230,230,1,230,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[210,210,1,210,0,0],[190,190,1,190,0,0],[190,190,1,190,0,0],[190,190,1,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[190,0,0,190,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[210,0,0,210,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[270,270,1,270,270,1],[270,270,1,270,270,1],[270,270,1,270,270,1],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[270,0,0,270,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,0,0,230,0,0],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1],[230,230,1,230,230,1]];
+function initial(){return {v:230,m:210,q:0,l:0,b:0,g:0,k:0,n:0,delta:0}}
+function step(old,m,v=m){
+ const b=m<207||m>253?old.b+1:0,g=m>=212&&m<=248?old.g+1:0;
+ const q=g>=25?1:b>=3?0:old.q;
+ return {v,m,b,g,q,l:v*q,k:old.k+1,n:old.n+(q<old.q?1:0),delta:q-old.q}
+}
+const traces=[0,3].map(off=>{
+ let x=initial();
+ return DATA.map(([v0,l0,q0,v1,l1,q1],i)=>{
+  const [v,l,q]=off?[v1,l1,q1]:[v0,l0,q0];
+  x=i?step(x,x.v,v):x;
+  if(x.q!==q||x.l!==l||x.v!==v)throw Error('Signal mismatch '+i);
+  return {...x,q,l,v}
+ })
+});
+function advance(x,v,n){for(let i=0;i<n;i++)x=step(x,v);return x}
+let ar=true,mode=0,ix=60,run=0,playing=false,anim=0,manual=initial(),log=[],pending=230,ruler;
+const $=id=>document.getElementById(id),T=(a,e)=>ar?a:e,dir=()=>ar?'rtl':'ltr',iso=x=>'<bdi dir="ltr">'+x+'</bdi>',sec=k=>(k/50).toFixed(2)+' s',V=v=>iso(v+' V');
+function ico(name){return '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+({
+ full:'<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>',exit:'<path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/>',
+ play:'<path fill="currentColor" stroke="none" d="M6 3.5 20 12 6 20.5Z"/>',pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',rew:'<path d="M4 5v6h6M4 11a8 8 0 1 1 2.6 7"/>',
+ next:'<path d="m6 5 9 7-9 7ZM18 5v14"/>',prev:'<path d="M18 5 9 12l9 7ZM6 5v14"/>',undo:'<path d="M9 5 4 10l5 5M4 10h10q7 0 6 6t-5 4"/>'})[name]+'</svg>'}
+function label(x,s){x.title=s;x.setAttribute('aria-label',s)}
+function button(id,txt,cl='',desc=''){return '<button type="button" id="'+id+'" class="'+cl+'"'+(desc?' aria-label="'+desc+'" title="'+desc+'"':'')+'>'+txt+'</button>'}
+function active(id,b){$(id).setAttribute('aria-pressed',String(b))}
+const bind=(id,fn)=>$(id).onclick=fn;
+function circuit(id,x){
+ $(id).classList.toggle('on',!!x.q);
+ $(id+'State').textContent=x.q?T('الحمل متوصّل','Load connected'):T('الحمل مفصول','Load disconnected');
+ $(id+'V').innerHTML=x.v+' <small>V</small>';$(id+'L').innerHTML=x.l+' <small>V</small>';
+ $(id+'Q').textContent='Q = '+x.q
+}
+function counter(id,n,txt){return '<div class="count"><div class="split"><span>'+txt+'</span><bdi id="'+id+'Val"></bdi></div><div class="ticks" id="'+id+'" style="grid-template-columns:repeat('+n+',1fr)">'+'<i></i>'.repeat(n)+'</div></div>'}
+function reason(x){
+ if(!x.k)return [T('البداية والحمل مفصول','Starting with the load off'),T('الريلاي مستني 25 دورة متتالية من 212 لـ 248 فولت قبل أول توصيل.','Closing requires 25 consecutive cycles between 212 and 248 V, including both limits.')];
+ if(x.delta<0)return [T('فصل بعد 3 دورات','Opened after 3 cycles'),x.m!==x.v?T('المصدر رجع دلوقتي، لكن تالت دورة مخالفة لسه خلصت على '+V(x.m)+'. عشان كده الريلاي فتح.','The supply has recovered, but the third low cycle just ended at '+x.m+' V. That cycle triggered the opening.'):T('الجهد خرج عن الحدود لمدة 60 مللي ثانية. الريلاي فتح وجهد الحمل بقى صفر.','The voltage stayed outside the limits for 60 ms. The relay opened and load voltage fell to zero.')];
+ if(x.delta>0)return [T('اكتملت 25 دورة مستقرة','25 steady cycles completed'),T('عدّى نص ثانية جوّه نطاق الرجوع. الريلاي قفل وبقى جهد الحمل مساوي لجهد المصدر.','After 500 ms in the recovery band the relay closed. The load now follows the supply.')];
+ if(mode===0&&x.k===42&&!run)return [T('دورتين بس، والحمل لسه شغّال','Two cycles, still connected'),T('الهبوط انتهى بعد 40 مللي ثانية. اختار 60 مللي ثانية واضغط «نهاية الهبوط» عشان تشوف تأثير الدورة التالتة.','The dip ended after 40 ms. Select 60 ms and choose “Dip ends” to see what a third cycle changes.')];
+ if(mode===0&&x.k===60&&run)return [T('الحمل لسه مفصول','Still disconnected'),T('الريلاي فتح عند '+iso('0.86 s')+'، وبعدها الجهد استقر 7 دورات بس. قراءة '+V(210)+' صفّرت عدّاد التوصيل.','The relay opened at 0.86 s. Only seven good cycles followed before 210 V reset the recovery count.')];
+ if(mode===0&&x.k===250)return [T('انتهت التجربة بفصلتين','Two openings in five seconds'),T('أول فصل حصل عند '+iso(run?'0.86 s':'1.56 s')+' والتاني عند '+iso('3.56 s')+'. تغيير مدة الهبوط غيّر توقيت أول فصل، والعدد فضل ثابت.','The relay opened at '+(run?'0.86':'1.56')+' s and 3.56 s. The dip length changes the first opening time while the count stays the same.')];
+ if(mode===0&&x.k===75)return [T('بداية الهبوط الطويل','Sustained dip begins'),T('المصدر نزل دلوقتي لـ 190 فولت. أول دورة على الجهد المنخفض هتكتمل عند '+iso('1.52 s')+'.','The supply has just dropped to 190 V. The first low cycle ends at 1.52 s.')];
+ if(mode===0&&x.k===175)return [T('الجهد زاد لـ 270 فولت','The source rose to 270 V'),T('آخر دورة كانت 230 فولت. هنبدأ نعدّ للارتفاع عند اكتمال أول دورة على 270 فولت.','The last cycle was 230 V. Counting starts when the first high cycle ends.')];
+ if(x.b){
+  if(x.q)return [T('لسه بنعدّ للفصل','Checking the fault'),T('آخر دورة كانت '+V(x.m)+'. الريلاي محتاج 3 قراءات مخالفة ورا بعض عشان يفصل.','The last cycle was '+x.m+' V. The relay needs three consecutive readings outside the limits to open.')];
+  return [T('الجهد خارج حدود الفصل','Voltage outside the limits'),T('آخر قراءة '+V(x.m)+' خارج الحدود. الحمل مفصول ومفيش عدّ للرجوع.','The last reading was outside the outer limits. The load stays off and the recovery counter resets.')];
+ }
+ if(x.g){
+  if(mode===0&&run&&x.k===50)return [T('التوصيل لسه ما اكتملش','Recovery interrupted'),T('عدّينا 7 دورات مستقرة بس. الجهد اتغيّر لـ '+V(210)+'، وبعد أول دورة على الجهد ده عدّاد التوصيل هيرجع لصفر.','Only seven good cycles have elapsed. The first completed cycle at 210 V will reset the count.')];
+  if(!x.q)return [T('مستنيين استقرار الجهد','Waiting for stable voltage'),T('كل دورة من 212 لـ 248 فولت بتتحسب. فاضل '+iso((25-x.g)*20+' ms')+' لو الجهد فضل في النطاق.','Each cycle from 212 to 248 V counts. Another '+(25-x.g)*20+' ms in that band will close the relay.')];
+  if(x.v!==x.m)return [T('الجهد اتغيّر دلوقتي','The supply just changed'),T('آخر دورة خلصت على '+V(x.m)+'. هنقيّم الجهد الجديد بعد اكتمال الدورة الحالية.','The last cycle ended at '+x.m+' V. The new voltage will be evaluated when this cycle ends.')];
+  return [T('الجهد مستقر والحمل شغّال','Steady supply, load connected'),T('القراءة جوّه نطاق الرجوع. المفتاح مقفول، فجهد المصدر بيوصل للحمل بالكامل.','The reading is inside the recovery band. The closed contact passes the supply voltage to the load.')];
+ }
+ return [x.q?T('الريلاي مقفول والحمل شغّال','The relay stayed closed'):T('الريلاي مفتوح والحمل مفصول','The relay stayed open'),T('قراءة '+V(x.m)+' في منطقة التثبيت. العدّادين بصفر، والريلاي فضِل '+(x.q?'مقفول.':'مفتوح.'),x.m+' V is in the hold band. Both counters reset and the relay keeps its previous position.')];
+}
+function rules(){return '<details><summary>'+T('إزاي الريلاي بياخد القرار؟','How does the relay decide?')+'</summary><div class="help">'+[
+ [T('الفصل بعد 3 دورات','Trip after 3 cycles'),T('لو القراءة أقل من 207 أو أكبر من 253 فولت، بنعدّ للفصل. 3 دورات متتالية تساوي 60 مللي ثانية.','Readings below 207 V or above 253 V count toward opening. Three consecutive cycles take 60 ms.')],
+ [T('التوصيل بعد 25 دورة','Close after 25 cycles'),T('من 212 لـ 248 فولت، شامل الطرفين، بنعدّ للتوصيل. لو الجهد خرج من النطاق بنبدأ العدّ من جديد.','Readings from 212 through 248 V count toward closing. Any other reading resets the count. This takes 500 ms.')],
+ [T('تثبيت الحالة','Hold the previous state'),T('من 207 لأقل من 212، أو أكبر من 248 لحد 253 فولت. العدّادين يتصفّروا والحالة تفضل زي ما هي.','From 207 to below 212 V, or above 248 through 253 V, both counts reset and the relay holds its state.')]
+ ].map(([a,b])=>'<div><h3>'+a+'</h3><p>'+b+'</p></div>').join('')+'<footer>'+T('بنقيس الجهد الفعّال عند المصدر قبل المفتاح. عند 50 هرتز، كل دورة بتاخد 20 مللي ثانية. الشرائط بتعرض التقدّم لحدّ القرار. القيم دي تخصّ المحاكاة التعليمية.','The controller reads source RMS voltage before the switch. Each 50 Hz cycle takes 20 ms. The bars show progress up to each threshold. These settings belong to this educational simulation.')+'</footer></div></details>'}
+function heading(t,ctrl=''){return '<div class="top split"><h1>'+t+'</h1>'+ctrl+'</div>'}
+
+let speed=0.25,zoom=false,question=0,answers=[],shareTimer;
+const glyph=(d)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const shareIcon=glyph('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/>'),
+ lens=glyph('<circle cx="10" cy="10" r="6.75"/><path d="M10 7v6m-3-3h6m2 5 6 6"/>'),
+ saveIcon=glyph('<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>');
+const voltageZone=v=>v<207||v>253?0:v>=212&&v<=248?2:1;
+function schematic(id){
+ const tick=Array.from({length:36},(_,i)=>'<path d="M100 19v'+(i%3?3:7)+'" transform="rotate('+(i*10)+' 100 76)"/>').join('');
+ return '<section id="'+id+'" class="scope panel"><div class="scopeHead" dir="'+dir()+'"><div class="state"><i></i><span id="'+id+'State"></span></div><bdi id="'+id+'Time">230 V RMS &nbsp; / &nbsp; 50 Hz</bdi></div>'+
+ '<svg viewBox="0 0 620 152" class="drawing" aria-hidden="true"><defs><pattern id="grid'+id+'" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".85" fill="#3b3b3b"/></pattern></defs>'+
+ '<rect x="0" y="0" width="620" height="152" fill="url(#grid'+id+')"/>'+
+ '<g stroke="#777" fill="none" stroke-width="1.4">'+tick+'<path d="M251 101v7h118v-7M251 49v-7h16M353 42h16v7" stroke-dasharray="3 3"/></g>'+
+ '<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke="#676767">'+
+ '<g class="wire"><circle cx="100" cy="76" r="40" fill="#111"/><path d="M74 76c9-31 17-31 26 0s17 31 26 0M140 76H266"/><circle class="pad" cx="266" cy="76" r="6"/></g>'+
+ '<g class="output"><path d="M354 76h126"/><circle class="pad" cx="354" cy="76" r="6"/><circle cx="520" cy="76" r="40" fill="#111"/><path d="m492 48 56 56m-56 0 56-56"/><path class="rays" d="M520 23V11m0 118v12m-37-103-9-9m83 9 9-9m-83 84-9 9m83-9 9 9m7-46h12M500 29l-3-7m43 7 3-7m24 35 7-3m-7 41 7 3m-34 25 3 7m-43-7-3 7"/></g>'+
+ '<path class="wire blade" d="M273 76H347" stroke-width="4"/><path class="particle" d="M146 76h109M366 76h109"/></g></svg>'+
+ '<div class="measurement"><div><span>'+T('جهد المصدر','Supply')+'</span><bdi id="'+id+'V"></bdi></div><div class="mid"><span>'+T('حالة الريلاي','Relay')+'</span><bdi id="'+id+'Q"></bdi></div><div><span>'+T('جهد الحمل','Load')+'</span><bdi class="live" id="'+id+'L"></bdi></div></div></section>'
+}
+function scale(){return '<div class="scale" dir="ltr" aria-hidden="true"><div class="segments"><i></i><i></i><i></i><i></i><i></i></div><em id="needle"></em><div class="marks"><span>180</span><span>207</span><span>212</span><span>248</span><span>253</span><span>280</span></div></div>'}
+function bench(){return '<div class="work">'+schematic('main')+'<section class="panel reason" dir="'+dir()+'"><div class="meter"><div class="split kicker"><span>'+T('آخر دورة مكتملة','Last completed cycle')+'</span><bdi class="reading" id="last"></bdi></div>'+scale()+'</div><div class="explanation"><h2 id="why"></h2><p id="story"></p></div><div class="bars">'+counter('bad',3,T('للفصل','To open'))+counter('good',25,T('للتوصيل','To close'))+'</div></section></div>'}
+function show(x){
+ circuit('main',x);$('last').textContent=x.k?x.m+' V':'—';$('needle').hidden=!x.k;
+ $('needle').style.left=(x.m-180)+'%';
+ const [why,story]=reason(x);$('why').innerHTML=why;$('story').innerHTML=story;
+ for(const [id,val,n] of [['bad',x.b,3],['good',x.g,25]]){
+  $(id+'Val').textContent=Math.min(val,n)+' / '+n;
+  Array.from($(id).children).forEach((el,j)=>el.classList.toggle('done',j<val))
+ }
+}
+function replay(){
+ $('view').innerHTML=heading(T('الحماية من ارتفاع وانخفاض الجهد','Overvoltage & undervoltage protection'),'<div><span class="kicker">'+T('مدة الهبوط الأول','First dip')+'</span><div class="segment">'+button('s40','40 ms')+button('s60','60 ms')+'</div></div>')+bench()+
+ '<section class="track panel"><div class="controls" dir="ltr"><div class="actions">'+button('play','','white')+button('start',ico('rew'),'icon',T('الرجوع لأول التجربة','Start over'))+button('prev',ico('prev'),'icon',T('الدورة السابقة','Previous cycle'))+button('next',ico('next'),'icon',T('الدورة التالية','Next cycle'))+button('speed',speed+'×','',T('غيّر سرعة العرض','Change playback speed'))+'</div>'+
+ '<div class="time"><span id="time"></span><small id="duration">/ 5.00 s</small></div>'+
+ '<div class="chartActions" dir="'+dir()+'">'+button('focus',lens+'<span>'+T('تكبير الهبوط','Zoom into dip')+'</span>')+button('csv',saveIcon+' CSV','',T('تحميل قراءات التجربة','Download readings'))+'<span id="opens"></span></div></div>'+
+ '<div class="timeline" id="timeline"><svg id="plot" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="250" step="1" aria-label="'+T('وقت التجربة بالثواني','Time in seconds')+'"></div></section>'+
+ '<div class="quick" id="quick" dir="ltr"></div>'+rules();
+ for(let r=0;r<2;r++)bind(r?'s60':'s40',()=>{stop();run=r;draw();paint()});
+ bind('play',toggle);bind('start',()=>jump(zoom?38:0));bind('prev',()=>jump(ix-1));bind('next',()=>jump(ix+1));
+ bind('speed',()=>{const was=playing;stop();speed=speed===1?.1:speed===.1?.25:speed===.25?.5:1;$('speed').textContent=speed+'×';if(was)toggle()});
+ bind('focus',()=>{stop();zoom=!zoom;if(zoom&&(ix<38||ix>52))ix=42;draw();paint()});
+ bind('csv',()=>downloadTable(traces[run],'VoltageGuard_'+(run?60:40)+'ms.csv',true));
+ $('seek').oninput=e=>jump(Number(e.target.value));$('seek').onpointerdown=stop;
+ ruler=new ResizeObserver(()=>{if(!mode){draw();paint()}});ruler.observe($('timeline'));draw();paint()
+}
+function draw(){
+ const graph=$('plot'),w=graph.clientWidth,h=graph.clientHeight,small=w<550;
+ const [lo,hi]=zoom?[38,52]:[0,250],left=small?68:103,right=w-17,wide=right-left;
+ const X=i=>left+(i-lo)*wide/(hi-lo),rec=traces[run],rh=(h-28)/3;
+ const yv=v=>10+(280-v)*((rh-12)/100),yl=v=>rh+9+(280-v)*((rh-11)/280),yq=q=>2*rh+10+(1-q)*(rh-14);
+ const line=(a,b,c,d,col,attrs='')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'" '+attrs+'/>',
+ text=(x,y,s,anchor='end',color='#a8a8a8',font=11)=>'<text x="'+x+'" y="'+y+'" font-family="Segoe UI,Arial,sans-serif" font-size="'+font+'" text-anchor="'+anchor+'" fill="'+color+'">'+s+'</text>';
+ $('seek').min=lo;$('seek').max=hi;$('seek').style.left=left+'px';$('seek').style.width=wide+'px';
+ $('duration').textContent=zoom?'/ 1.04 s':'/ 5.00 s';active('focus',zoom);
+ $('focus').querySelector('span').textContent=zoom?T('زمن التجربة كامل','Full timeline'):T('تكبير الهبوط','Zoom into dip');
+ let g='<rect x="'+left+'" y="'+yv(253)+'" width="'+wide+'" height="'+(yv(207)-yv(253))+'" fill="#202020"/>';
+ const ticks=zoom?(small?[38,40,43,46,49,52]:[38,40,41,42,43,44,46,48,50,52]):(small?[0,50,100,150,200,250]:[0,25,50,75,100,125,150,175,200,225,250]);
+ for(let j of ticks){let px=X(j);g+=text(px,h-4,(zoom?(j/50).toFixed(2):j/50)+'s','middle')+line(px,5,px,h-23,'#303030')}
+ const keys=[
+  ['v',yv,'#ededed',T('المصدر','Supply'),[190,270]],
+  ['l',yl,'#f2b33d',T('الحمل','Load'),[0,230]],
+  ['q',yq,'#b6b6b6',T('الريلاي','Relay'),[0,1]]
+ ];
+ for(const [j,[key,val,col,name,vals]] of keys.entries()){
+  const top=j*rh;
+  g+=text(2,top+rh/2+3,name,'start',col,small?11.5:14);
+  for(let v of vals)g+=text(left-6,val(v)+4,v,'end','#aaa',small?10:11)+line(left,val(v),right,val(v),'#323232');
+  let d='M'+left+' '+val(rec[lo][key]);
+  for(let i=lo+1;i<=hi;i++)if(rec[i][key]!==rec[i-1][key])d+='H'+X(i)+'V'+val(rec[i][key]);
+  g+='<path d="'+d+'H'+right+'" fill="none" stroke-width="'+(key==='l'?2.6:1.9)+'" stroke="'+col+'" stroke-linejoin="round"/>';
+ }
+ g+='<g id="marker">'+line(0,4,0,h-21,'#ccc','stroke-dasharray="3 3"')+'<path d="M-4 1H4L0 6Z" fill="#fff"/>'+keys.map(([key,,col])=>'<circle id="mark'+key+'" r="4" stroke="#111" stroke-width="1.3" fill="'+col+'"/>').join('')+'</g>';
+ graph.innerHTML=g;graph.mark=x=>{$('marker').setAttribute('transform','translate('+X(x.k)+',0)');for(const [k,v] of keys)$('mark'+k).setAttribute('cy',v(x[k]))};
+ const events=zoom?[[40,T('بداية الهبوط','Dip begins')],[41,T('دورة واحدة','First cycle')],[42,T('دورتين','Two cycles')],[43,T('تلات دورات','Three cycles')],[44,T('الدورة التالية','Next reading')],[50,T('جهد التثبيت','Hold band')]]:
+ [[run?43:42,T('نهاية الهبوط','Dip ends')],[60,T('أول 210','First 210')],[78,T('هبوط طويل','Long dip')],[110,T('تاني 210','Next 210')],[178,T('ارتفاع الجهد','High voltage')],[225,T('رجوع الحمل','Reconnected')]];
+ $('quick').innerHTML=events.map(([i,a])=>button('at'+i,iso(sec(i))+'<span dir="'+dir()+'">'+a+'</span>')).join('');
+ for(const [i] of events)bind('at'+i,()=>jump(i))
+}
+function paint(){
+ const x=traces[run][ix];show(x);$('time').textContent=sec(ix);$('seek').value=ix;
+ $('seek').setAttribute('aria-valuetext',sec(ix)+T('، جهد الحمل ','. Load ')+x.l+' V');
+ $('plot').mark(x);$('opens').textContent=T('مرات الفصل ','Openings ')+x.n;
+ $('prev').disabled=ix===(zoom?38:0);$('next').disabled=ix===(zoom?52:250);
+ active('s40',!run);active('s60',!!run);Array.from($('quick').children).forEach(b=>active(b.id,b.id==='at'+ix));playLabel()
+}
+function playLabel(){
+ if(!$('play'))return;const end=ix===(zoom?52:250);
+ $('play').innerHTML=playing?ico('pause')+T('وقّف','Pause'):ico('play')+(end?T('إعادة','Replay'):T('شغّل','Play'));
+ label($('play'),playing?T('إيقاف مؤقت','Pause'):end?T('إعادة التشغيل','Replay'):T('تشغيل','Play'))
+}
+function stop(){playing=false;cancelAnimationFrame(anim);playLabel()}
+function jump(i){stop();ix=Math.min(zoom?52:250,Math.max(zoom?38:0,i));paint()}
+function toggle(){
+ if(playing){stop();return}
+ const last=zoom?52:250;if(ix===last)ix=zoom?38:0;
+ const from=ix,at=performance.now();playing=true;paint();
+ function frame(now){
+  if(!playing)return;
+  let i=Math.min(last,from+Math.floor(Math.max(0,now-at)*speed/20));if(i!==ix){ix=i;paint()}
+  if(i===last){stop();return}
+  anim=requestAnimationFrame(frame)
+ }anim=requestAnimationFrame(frame)
+}
+function downloadTable(rows,file,recorded){
+ const data=['time_s,source_V,completed_V,load_V,relay_Q,consecutive_bad,consecutive_good,openings'];
+ for(const x of rows)data.push([(x.k/50).toFixed(2),x.v,x.k?x.m:'',x.l,x.q,x.b,x.g,x.n].join(','));
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));link.download=file;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+
+function compare(){
+ $('view').innerHTML=heading(T('نفس الـ 210 فولت. ليه الحمل اتغيّر؟','Why does 210 V give two different results?'),'<span class="small">'+T('مدة الهبوط الأول 40 مللي ثانية','First dip of 40 ms')+'</span>')+
+ '<div class="compare">'+schematic('a')+schematic('b')+'</div><div class="panel summary"><div><h2>'+T('الفرق في آخر حالة للريلاي','The previous relay state makes the difference')+'</h2><p>'+T('عند 210 فولت، الجهد أعلى من حد الفصل 207 وأقل من بداية الرجوع 212. العدّادين بيتصفّروا، والريلاي بيفضل على آخر حالة. ده تأثير الـ Hysteresis.','At 210 V the reading is above the low trip limit of 207 V and below the recovery threshold of 212 V. Both counters reset. The relay holds its last state. This is hysteresis.')+'</p></div>'+button('try',T('جرّب 210 بنفسك','Try 210 V'),'white')+'</div>'+rules();
+ for(const [id,i,head,para] of [
+ ['a',60,T('بعد هبوط قصير','After a short dip'),T('الجهد نزل لـ 190 فولت دورتين بس ورجع. الريلاي ما فصلش، فالحمل فضل متوصّل.','The dip to 190 V lasted two cycles. The relay stayed closed and the supply still reaches the load.')],
+ ['b',110,T('بعد هبوط طويل','After a sustained dip'),T('الريلاي فتح عند 1.56 ثانية. الجهد طلع لـ 210 فولت، ولسه ما دخلش نطاق الرجوع.','The relay opened at 1.56 s. The supply returned to 210 V, still below the recovery band.')]]){
+  circuit(id,traces[0][i]);$(id+'Time').textContent=sec(i);
+  $(id).insertAdjacentHTML('beforeend','<div dir="'+dir()+'" class="explain"><h2>'+head+'</h2><p>'+para+'</p></div><div dir="'+dir()+'" class="row">'+button(id+'Go',T('شوف اللحظة دي','Inspect this moment'))+'</div>');
+  bind(id+'Go',()=>{ix=i;run=0;zoom=false;screen(0)})
+ }
+ bind('try',()=>{pending=210;screen(2)})
+}
+function lab(){
+ const presets=[190,207,210,212,230,248,253,270];
+ $('view').innerHTML=heading(T('جرّب جهد من اختيارك','Test a voltage'),'<div>'+button('undo',ico('undo')+T('تراجع','Undo'))+button('reset',ico('rew')+T('من البداية','Reset'))+'</div>')+bench()+
+ '<div class="lab"><div class="panel" dir="'+dir()+'"><div class="split"><h2>'+T('جهد الدورات الجاية','Voltage for the next cycles')+'</h2><bdi id="target" class="target"></bdi></div>'+
+ '<div class="dial"><span class="small">180</span><input type="range" min="180" max="280" step="1" id="voltage" aria-label="'+T('الجهد بالفولت','Voltage in volts')+'"><span class="small">280</span></div>'+
+ '<div class="presets">'+presets.map(v=>button('v'+v,v)).join('')+'</div><p class="small" id="hint"></p><div class="group">'+[1,3,25].map(n=>button('plus'+n,T(({1:'دورة واحدة',3:'3 دورات',25:'25 دورة'})[n],n+(n===1?' cycle':' cycles')),n===1?'white':'')).join('')+'</div></div>'+
+ '<div class="panel" dir="'+dir()+'"><div class="split"><h2>'+T('سجل التجربة','Recent steps')+'</h2><span class="journal"><bdi class="reading" id="elapsed"></bdi>'+button('exportLab',saveIcon+' CSV','',T('تحميل كل خطوات التجربة','Download all manual steps'))+'</span></div><table><thead><tr>'+[T('المصدر','Input'),T('الدورات','Cycles'),T('الحمل','Load'),T('الحالة','State')].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody id="list"></tbody></table></div></div>'+rules();
+ const pick=v=>{pending=v;$('voltage').value=v;$('target').textContent=v+' V';for(let n of presets)active('v'+n,n===v);
+ $('hint').textContent=T('اختار عدد الدورات لتطبيق الجهد. ','Apply a cycle count. ')+((v<207||v>253)?T('القراءة دي بتتحسب للفصل.','This value counts toward opening.'):(v>=212&&v<=248)?T('القراءة دي بتتحسب للتوصيل.','This value counts toward closing.'):T('القراءة دي بتثبّت الحالة.','This value holds the previous position.'))};
+ $('voltage').oninput=e=>pick(+e.target.value);
+ for(let v of presets)bind('v'+v,()=>pick(v));
+ for(let n of [1,3,25])bind('plus'+n,()=>{const prev=manual;manual=advance(manual,pending,n);log.push({end:manual,n});write()});
+ bind('reset',()=>{manual=initial();log=[];pick(230);write()});bind('undo',()=>{log.pop();manual=log.length?log[log.length-1].end:initial();write()});
+ bind('exportLab',()=>{let x=initial(),rows=[x];for(const item of log){for(let j=0;j<item.n;j++){x=step(x,item.end.v);rows.push(x)}}downloadTable(rows,'VoltageGuard_manual.csv',false)});
+ function write(){ $('exportLab').disabled=!log.length;
+  show(manual);
+  if(log.length){
+   const entry=log[log.length-1],prev=log.length>1?log[log.length-2].end:initial();
+   if(prev.q!==manual.q){
+    const cnt=manual.q?25-prev.g:3-prev.b;
+    if(cnt<entry.n){
+     $('why').textContent=manual.q?T('الحمل اتوصّل','The relay closed'):T('الحمل اتفصل','The relay opened');
+     $('story').innerHTML=T('القرار اتغيّر عند '+iso(sec(prev.k+cnt))+'، وفضل ثابت لحد نهاية الخطوة.','The switch changed at '+sec(prev.k+cnt)+' and held that state through the remaining cycles.')
+    }
+   }
+  }
+  $('undo').disabled=!log.length;$('elapsed').textContent=sec(manual.k);
+  $('list').innerHTML=log.length?log.slice(-4).reverse().map(({end:x,n})=>'<tr><td>'+V(x.v)+'</td><td>'+n+'</td><td>'+V(x.l)+'</td><td>'+(x.q?T('متوصّل','On'):T('مفصول','Off'))+'</td></tr>').join(''):'<tr><td class="empty" colspan="4">'+T('ابدأ بـ 230 فولت لمدة 25 دورة عشان توصّل. جرّب بعدها 210 فولت، ثم 190 لثلاث دورات، وارجع تاني لـ 210.','Start with 230 V for 25 cycles to connect. Try 210 V, then 190 V for three cycles, then return to 210 V.')+'</td></tr>'
+ }
+ pick(pending);write()
+}
+function fullIcon(){
+ const yes=!!document.fullscreenElement;
+ $('full').innerHTML=ico(yes?'exit':'full');
+ label($('full'),yes?T('تصغير الشاشة','Exit full screen'):T('ملء الشاشة','Full screen'));
+ $('full').hidden=!document.fullscreenEnabled
+}
+
+function questions(){return [
+ [0,42,T('هبوط قصير','Brief dip'),T('الحمل شغّال، والجهد نزل لـ 190 فولت لمدة دورتين ورجع. إيه اللي حصل؟','The load was on. Voltage fell to 190 V for two cycles, then recovered. What happened?'),[T('الريلاي فتح','The relay opened'),T('الحمل فضِل متوصّل','The load stayed connected'),T('الجهد اتظبط على 230','Voltage was regulated to 230 V')],1,T('الدورتين أخدوا 40 مللي ثانية. الفصل محتاج 3 قراءات مخالفة ورا بعض، يعني 60 مللي ثانية.','Two cycles last 40 ms. Opening needs three consecutive bad readings, or 60 ms.')],
+ [0,110,T('ذاكرة الريلاي','Relay memory'),T('الريلاي فتح بعد هبوط طويل. المصدر طلع لـ 210 فولت وفضل ثابت. كام فولت بيوصل للحمل؟','After a sustained dip the relay opened. The supply recovered to 210 V and stayed there. What reaches the load?'),['0 V','210 V','230 V'],0,T('210 فولت في منطقة التثبيت. الريلاي كان مفتوح، والجهد ما دخلش نطاق الرجوع من 212 لـ 248 فولت.','At 210 V both counters reset. The relay stays open because the supply is below the 212–248 V recovery band.')],
+ [0,150,T('التوصيل التلقائي','Reconnection'),T('الحمل مفصول. المصدر رجع لـ 230 فولت عند 2.50 ثانية واستقر. هنوصل إمتى؟','The load was off. The supply recovered to 230 V at 2.50 s and held steady. When will the relay close?'),['2.50 s','2.56 s','3.00 s'],2,T('كل دورة 20 مللي ثانية. 25 دورة كاملة تساوي نص ثانية. نجمعها على 2.50 فيبقى التوصيل عند 3.00 ثواني.','25 cycles × 20 ms = 500 ms. Adding half a second to 2.50 s gives 3.00 s.')],
+ [0,177,T('ارتفاع الجهد','Overvoltage'),T('المصدر بقى 270 فولت عند 3.50 ثانية. إيه جهد الحمل عند 3.54 ثانية؟','The source rose to 270 V at 3.50 s. What was the load voltage at 3.54 s?'),['0 V','270 V','230 V'],1,T('عدّت دورتين بس. الريلاي لسه مقفول، فالحمل شاف 270 فولت. الفصل بيحصل عند 3.56 ثانية.','Only two cycles have passed. The contact still passes 270 V to the load. It opens at 3.56 s.')],
+ [1,43,T('دورة زيادة','One extra cycle'),T('مدّينا أول هبوط لـ 60 مللي ثانية. المصدر رجع لـ 230 فولت عند 0.86 ثانية. ليه الحمل فصل في نفس اللحظة؟','With a 60 ms dip the source returned to 230 V at 0.86 s. Why did the relay open at that instant?'),[T('230 فولت أعلى من الحد','230 V is too high'),T('اكتملت 25 دورة سليمة','25 good cycles elapsed'),T('آخر دورة كانت تالت قراءة مخالفة','The last cycle was the third bad one')],2,T('القرار مبني على آخر دورة خلصت عند 190 فولت. أول قراءة سليمة هتكتمل عند 0.88 ثانية.','The decision used the cycle that just ended at 190 V. The first good cycle will finish at 0.88 s.')]
+]}
+function practice(){
+ const qs=questions(),score=answers.filter((a,i)=>a===qs[i][4]).length,done=question===qs.length;
+ const count=done?5:question+1;
+ let html=heading(T('توقّع قرار الريلاي','Predict the relay response'),'<span class="small">'+T('النتيجة ','Score ')+iso(score+' / 5')+'</span>');
+ if(done){
+  html+='<section class="panel result"><h2>'+iso(score+' / 5')+' &nbsp; '+(score===5?T('كل الإجابات صح','All correct'):T('راجع كل حالة من الرسم','Review the recorded results'))+'</h2>'+qs.map(([r,i,t,,,a],j)=>'<div class="review split"><div><strong class="grade">'+(answers[j]===a?'✓':'×')+'</strong> '+t+'</div>'+button('review'+j,T('راجع الإجابة','Review answer'))+'</div>').join('')+button('restart',T('جولة تانية','Try again'),'white')+'</section>';
+  $('view').innerHTML=html;bind('restart',()=>{answers=[];question=0;practice()});
+  qs.forEach((_,j)=>bind('review'+j,()=>{question=j;practice()}));return
+ }
+ const [r,i,tag,prompt,opts,correct,why]=qs[question],chosen=answers[question],reveal=chosen!=null;
+ const rec=traces[r],from=question===1?68:question===2?100:question===3?169:35,to=question===1?116:question===2?155:question===3?185:48;
+ const xx=k=>34+442*(k-from)/(to-from),yy=v=>18+80*(270-v)/80;
+ let d='M34 '+yy(rec[from].v);
+ for(let k=from+1;k<=to;k++)if(rec[k].v!==rec[k-1].v)d+='H'+xx(k)+'V'+yy(rec[k].v);
+ const trace='<svg class="trialPlot" viewBox="0 0 510 140" aria-hidden="true" dir="ltr">'+[190,230,270].map(v=>'<path stroke="#414141" d="M34 '+yy(v)+'h442"/><text x="26" y="'+(yy(v)+4)+'" text-anchor="end" fill="#bbb">'+v+'</text>').join('')+'<path d="'+d+'H476" stroke="#f2b33d" stroke-width="2.5" fill="none"/><path stroke="#eee" stroke-dasharray="4 3" d="M'+xx(i)+' 8v101"/><circle r="4" cx="'+xx(i)+'" cy="'+yy(rec[i].v)+'" fill="#fff"/>'+[from,i,to].map(k=>'<text text-anchor="middle" fill="#eee" x="'+xx(k)+'" y="126">'+sec(k)+'</text>').join('')+'</svg>';
+ html+='<section class="panel practice"><div class="trial"><div class="split kicker"><span>'+T('جهد المصدر','Source voltage')+'</span>'+iso((r?'60':'40')+' ms &nbsp; / &nbsp; 50 Hz')+'</div>'+trace+'<div class="split"><h2>'+tag+'</h2>'+iso(sec(i))+'</div><p>'+prompt+'</p></div>'+
+ '<div class="ask"><div class="split"><span class="kicker">'+T('السؤال ','Question ')+iso(count+' / 5')+'</span><span class="progress" dir="ltr">'+qs.map((v,j)=>'<i class="'+(j===question?'now':answers[j]!=null?'past':'')+'"></i>').join('')+'</span></div>'+
+ opts.map((o,j)=>button('ans'+j,'<span>'+String.fromCharCode(65+j)+'</span><bdi dir="auto">'+o+'</bdi>'+((reveal&&j===correct)?' ✓':(chosen===j)?' ×':''),'answer'+(reveal&&j===correct?' yes':'')+(reveal&&j===chosen&&j!==correct?' no':''))).join('')+
+ '<div aria-live="polite">'+(reveal?'<h3>'+(chosen===correct?T('إجابة صح','Correct'):T('الإجابة الصح هي ','Correct answer ')+String.fromCharCode(65+correct))+'</h3><p>'+why+'</p><div class="split">'+button('see',T('شوفها في الرسم','See the trace'))+button('go',answers.length===5?T('النتيجة','Results'):T('السؤال التالي','Next question'),'white')+'</div>':'')+'</div></div></section>';
+ $('view').innerHTML=html;opts.forEach((o,j)=>{const el=$('ans'+j);el.disabled=reveal;el.onclick=()=>{if(answers[question]!=null)return;answers[question]=j;practice();$('go').focus({preventScroll:true})}});
+ if(reveal){bind('see',()=>{run=r;ix=i;zoom=question===4||question===0;screen(0)});bind('go',()=>{question=answers.length===5?5:question+1;practice()})}
+}
+const shareBase='https://omaramir27.github.io/voltageguard-21/';
+function buildHash(){
+ const p=new URLSearchParams({lang:ar?'ar':'en',view:['replay','compare','lab','quiz'][mode]});
+ if(!mode){p.set('dip',run?'60':'40');p.set('t',String(ix));if(zoom)p.set('zoom','1')}
+ if(mode===2){p.set('v',String(pending));if(log.length)p.set('steps',log.map(z=>z.end.v+'x'+z.n).join('_'))}
+ return '#'+p.toString()
+}
+function restore(hash){
+ const p=new URLSearchParams(hash.slice(1));
+ ar=p.get('lang')!=='en';mode=Math.max(0,['replay','compare','lab','quiz'].indexOf(p.get('view')));
+ if(!mode){run=Number(p.get('dip')==='60');ix=/^\d{1,3}$/.test(p.get('t'))?Math.min(250,+p.get('t')):60;zoom=p.get('zoom')==='1'&&ix>=38&&ix<=52}
+ if(mode===2){
+  manual=initial();log=[];pending=230;
+  if(/^\d{3}$/.test(p.get('v'))&&+p.get('v')>=180&&+p.get('v')<=280)pending=+p.get('v');
+  let rows=(p.get('steps')||'').split('_');
+  if(rows.length<=100&&rows.every(r=>/^\d{3}x(1|3|25)$/.test(r)&&+r.slice(0,3)>=180&&+r.slice(0,3)<=280)){
+   for(let row of rows){let [v,n]=row.split('x').map(Number);manual=advance(manual,v,n);log.push({end:manual,n})}
+  }
+ }
+}
+function notifyUser(s){clearTimeout(shareTimer);$('toast').hidden=false;$('toast').textContent=s;shareTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+async function share(){
+ stop();
+ if(mode===2&&log.length>100){notifyUser(T('مشاركة التجربة متاحة لحد 100 خطوة.','Share supports up to 100 steps.'));return}
+ const link=(location.protocol==='file:'?shareBase:location.href.split('#')[0].split('?')[0])+buildHash();
+ try{await navigator.clipboard.writeText(link);notifyUser(mode===3?T('اتنسخ لينك الأسئلة من غير الإجابات','Quiz link copied without answers'):T('اتنسخ لينك التجربة','Experiment link copied'))}
+ catch{window.prompt(T('انسخ لينك التجربة','Copy the experiment link'),link)}
+}
+function screen(n){
+ stop();if(ruler)ruler.disconnect();mode=n;
+ const root=document.documentElement;
+ root.dir=dir();root.lang=ar?'ar':'en';document.title='VoltageGuard 21 | '+T('حماية الحمل من تغيّر الجهد','Voltage protection');
+ $('lng').textContent=T('English','العربية');$('nav').dir=dir();$('nav').setAttribute('aria-label',T('التجارب','Experiments'));
+ $('nav').innerHTML=[T('التجربة المسجّلة','Replay'),T('ليه 210 فولت؟','Why 210 V?'),T('جرّب بنفسك','Try it'),T('اختبر نفسك','Quiz')].map((s,i)=>button('tab'+i,s,'tab')).join('');
+ for(let i=0;i<4;i++){active('tab'+i,i===n);if(i===n)$('tab'+i).setAttribute('aria-current','page');bind('tab'+i,()=>screen(i))}
+ $('share').innerHTML=shareIcon;label($('share'),mode===3?T('انسخ رابط الأسئلة','Copy quiz link'):T('انسخ رابط التجربة','Copy experiment link'));
+ fullIcon();[replay,compare,lab,practice][n]();window.scrollTo(0,0)
+}
+bind('share',share);
+bind('lng',()=>{ar=!ar;screen(mode)});
+bind('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notifyUser(T('استخدم F11 لملء الشاشة','Use F11 for full screen'))}});
+document.addEventListener('fullscreenchange',fullIcon);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+document.addEventListener('keydown',e=>{if(mode||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,button,summary'))return;
+ if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='ArrowRight')jump(ix+1);if(e.key==='ArrowLeft')jump(ix-1)});
+window.addEventListener('hashchange',()=>{stop();restore(location.hash);screen(mode)});
+restore(location.hash);screen(mode);
+
+</script>
+</body></html>
